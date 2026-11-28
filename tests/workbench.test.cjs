@@ -51,3 +51,17 @@ test('rejects malformed optional KEV source metadata',()=>{
   const b=kev();b.candidates[0][field]=value;assert.throws(()=>normalizeBatch(b),/Metadato KEV/);
  }
 });
+
+test('draft export rejects oversized selections without truncating decisions',()=>{
+ const {draftReport}=require('../lib/workbench.js');const batch=normalizeBatch(disclosures());const c=batch.candidates[0];batch.candidates=Array.from({length:501},(_,i)=>({...c,id:'disclosure:https://example.org/'+i,sources:[['Example','https://example.org/'+i]]}));
+ const decisions=new Map(batch.candidates.map(c=>[c.id,'investigate']));
+ assert.throws(()=>draftReport(batch,decisions),/500 fichas/);
+ assert.equal(decisionReport(batch,decisions).decisions.length,501);
+ decisions.delete(batch.candidates[500].id);assert.equal(draftReport(batch,decisions).candidates.length,500);
+});
+test('oversized source labels are preserved in decisions but rejected for selected draft',()=>{
+ const {draftReport}=require('../lib/workbench.js');const batch=normalizeBatch(disclosures());const c=batch.candidates[0];c.sources[0][0]='a'.repeat(201);const choices=new Map([[c.id,'investigate']]);
+ assert.throws(()=>draftReport(batch,choices),/límites del editor/);
+ assert.equal(decisionReport(batch,choices).decisions[0].sources[0][0].length,201);
+ assert.equal(draftReport(batch,new Map()).candidates.length,0);
+});

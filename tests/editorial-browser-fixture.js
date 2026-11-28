@@ -24,6 +24,7 @@
    check(byId('export').disabled,'initial empty state');
    importQueue(queue);await until(()=>cards().length===2);
    check(!document.querySelector('#cards img'),'untrusted markup remains text');
+   byId('draft').click();check(byId('notice').textContent.includes('Investigar'),'empty draft rejected without export');
    change('reason','unseen_source');check(cards().length===1,'reason filter');
    change('reason','all');
    byId('search').value='beta';byId('search').dispatchEvent(new Event('input'));check(cards().length===1&&cards()[0].textContent.includes('Beta'),'search');
