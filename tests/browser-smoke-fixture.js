@@ -41,6 +41,11 @@
      check(controlMatrix.querySelectorAll('.control-group').length===controls.rows.length+(controls.unclassified.length?1:0),'control groups');
      for(const group of controlMatrix.querySelectorAll('.control-group'))group.open=true;
      check(controlMatrix.querySelectorAll('.control-reference').length===controls.rows.reduce((n,r)=>n+r.refs.length,controls.unclassified.length),'control evidence references');
+     noteBlob=null;noteName='';
+     URL.createObjectURL=blob=>{noteBlob=blob;return create(blob);};
+     HTMLAnchorElement.prototype.click=function(){if(this.download){noteName=this.download;return;}return click.call(this);};
+     try{byId('export-checklist').click();check(noteBlob instanceof Blob&&noteName==='radar-checklist-'+latest.id+'.txt','checklist export');check(await noteBlob.text()===RadarTrends.controlChecklist(latest,true),'checklist export exact contents');}
+     finally{URL.createObjectURL=create;HTMLAnchorElement.prototype.click=click;}
      byId('control-matrix').closest('details').open=false;
      byId('history-series').closest('details').open=true;
      check(document.querySelectorAll('#history-series .history-row').length===Math.min(8,RADAR_EDITIONS.length),'history rows');
