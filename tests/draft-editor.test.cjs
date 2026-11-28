@@ -16,3 +16,18 @@ test('rejects unsafe sources, incomplete verification, and duplicate candidates'
  const x=fixture();x.candidates.push(x.candidates[0]);assert.throws(()=>loadDraft(x));
  const y=fixture();y.candidates[0].review.impact=null;assert.throws(()=>markVerified(y,id,true));
 });
+
+test('verification rejects disclosure identity mismatch before marking or restoring verified',()=>{
+ const d=fixture(),c=d.candidates[0];c.evidence.id='disclosure:https://example.org/other';
+ assert.throws(()=>markVerified(d,c.evidence.id,true),/Identidad del comunicado/);assert.equal(c.review.verified,false);
+ c.review.verified=true;assert.throws(()=>loadDraft(d),/Identidad del comunicado/);
+});
+test('verification uses compiler source deduplication and does not require other cases to be finished',()=>{
+ const d=fixture(),c=d.candidates[0];d.editorial={pattern:null,action:null};
+ c.review.additionalSources=Array.from({length:20},(_,i)=>['Repeat '+i,'https://example.org/report?utm_source='+i]);
+ markVerified(d,c.evidence.id,true);assert.equal(c.review.verified,true);
+ assert.equal(loadDraft(d).candidates[0].review.verified,true);
+ assert.throws(()=>compileDraft(d));
+ d.editorial={pattern:'Pattern',action:'Action'};
+ assert.equal(compileDraft(d).items[0].sources.length,1);
+});

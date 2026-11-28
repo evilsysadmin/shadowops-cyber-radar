@@ -280,6 +280,8 @@ La verificación local del candidato exige también la lista exacta de archivos 
 
 Si falla el autoguardado del borrador (por ejemplo, mientras se escribe una URL aún incompleta o por cuota), se conserva la última copia válida, si existe. La interfaz avisa de que los cambios actuales no están guardados y advierte antes de cerrar, incluso si el fallo ocurrió al importar. Solo borrar explícitamente elimina la copia local. Exportar un borrador válido permite conservar una copia independiente.
 
+La verificación individual del editor reutiliza el compilador de publicación para la ficha seleccionada. Comprueba la identidad de la evidencia y deduplica fuentes con las mismas reglas de la edición final; no exige completar otras fichas ni el resumen semanal para marcar una ficha. La publicación sigue requiriendo validar toda la edición.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.
