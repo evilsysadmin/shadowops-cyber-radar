@@ -282,6 +282,8 @@ Si falla el autoguardado del borrador (por ejemplo, mientras se escribe una URL 
 
 La verificación individual del editor reutiliza el compilador de publicación para la ficha seleccionada. Comprueba la identidad de la evidencia y deduplica fuentes con las mismas reglas de la edición final; no exige completar otras fichas ni el resumen semanal para marcar una ficha. La publicación sigue requiriendo validar toda la edición.
 
+La mesa editorial rechaza exportaciones de borradores con más de 500 fichas, etiquetas de fuente fuera del contrato del editor o un archivo superior a 8 MiB. Conserva todas las decisiones y no recorta evidencias silenciosamente; reduce la selección o corrige la cola original.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.
