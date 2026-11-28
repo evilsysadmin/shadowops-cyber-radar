@@ -278,6 +278,8 @@ La matriz preventiva puede exportarse a TXT: cada control sugerido empieza pendi
 
 La verificación local del candidato exige también la lista exacta de archivos del build, `.nojekyll` vacío y directorios reales permitidos. Un manifiesto reescrito para encajar con archivos añadidos o eliminados no autoriza un paquete distinto. Sigue siendo imprescindible comprobar la procedencia y el digest del artefacto mediante Infra: el manifiesto local no es una firma.
 
+Si falla el autoguardado del borrador (por ejemplo, mientras se escribe una URL aún incompleta o por cuota), se conserva la última copia válida, si existe. La interfaz avisa de que los cambios actuales no están guardados y advierte antes de cerrar, incluso si el fallo ocurrió al importar. Solo borrar explícitamente elimina la copia local. Exportar un borrador válido permite conservar una copia independiente.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.
