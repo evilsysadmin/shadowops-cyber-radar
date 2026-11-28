@@ -10,8 +10,16 @@ test('unverified incomplete draft and selection survive reload; clear removes on
  assert.equal(clear(s),true);assert.equal(restore(s).status,'empty');assert.equal(s.map.get('unrelated'),'keep');
 });
 test('invalid data, quota and blocked storage are not reported as saved',()=>{
- const s=storage(),d=fixture();assert.equal(save(s,d,0),true);assert.equal(save(s,d,9),false);assert.equal(restore(s).status,'empty');
- assert.equal(save(s,d,0),true);s.setItem=()=>{throw Error('quota');};assert.equal(save(s,d,0),false);assert.equal(restore(s).status,'empty');
+ const s=storage(),d=fixture();assert.equal(save(s,d,0),true);assert.equal(save(s,d,9),false);assert.deepEqual(restore(s),{status:'restored',draft:d,selected:0});
+ assert.equal(save(s,d,0),true);s.setItem=()=>{throw Error('quota');};const newer=fixture();newer.editorial.pattern='New unsaved changes';assert.equal(save(s,newer,0),false);assert.deepEqual(restore(s),{status:'restored',draft:d,selected:0});
  const blocked={getItem(){throw Error('blocked');},setItem(){throw Error('blocked');},removeItem(){throw Error('blocked');}};
  assert.equal(restore(blocked).status,'unavailable');assert.equal(save(blocked,d,0),false);assert.equal(clear(blocked),false);
+});
+
+test('incomplete additional source during typing cannot erase last verified draft',()=>{
+ const s=storage(),d=fixture();assert.equal(save(s,d,0),true);
+ const invalid=fixture();invalid.candidates[0].review.additionalSources=[['Incomplete','']];
+ assert.equal(save(s,invalid,0),false);assert.deepEqual(restore(s),{status:'restored',draft:d,selected:0});
+ invalid.candidates[0].review.additionalSources=[['Complete','https://example.org/new']];
+ assert.equal(save(s,invalid,0),true);assert.deepEqual(restore(s),{status:'restored',draft:invalid,selected:0});
 });
