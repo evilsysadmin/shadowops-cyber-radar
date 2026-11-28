@@ -284,6 +284,8 @@ La verificación individual del editor reutiliza el compilador de publicación p
 
 La mesa editorial rechaza exportaciones de borradores con más de 500 fichas, etiquetas de fuente fuera del contrato del editor o un archivo superior a 8 MiB. Conserva todas las decisiones y no recorta evidencias silenciosamente; reduce la selección o corrige la cola original.
 
+La mesa de revisión conserva la última sesión válida si falla el autoguardado por cuota o por datos inválidos. Advierte de cambios no guardados antes de salir o reemplazar una cola. Al recuperar se identifica como última copia guardada, no como garantía de haber recuperado los últimos cambios.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.
