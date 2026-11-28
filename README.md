@@ -288,6 +288,8 @@ La mesa de revisión conserva la última sesión válida si falla el autoguardad
 
 La exportación desde el editor aplica el mismo límite de 8 MiB en bytes UTF-8 que su importación. Si un borrador crece demasiado, no se descarga un fichero que el propio editor rechazaría; se conserva el estado actual y se muestra un aviso.
 
+El borrado explícito de la mesa de revisión solo elimina la cola visible después de que el almacenamiento confirme el borrado. Si el navegador bloquea la operación, las decisiones y la exportación permanecen disponibles; se puede volver a intentar el borrado.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.
