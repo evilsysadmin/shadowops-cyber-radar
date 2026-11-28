@@ -1,6 +1,6 @@
 'use strict';
 (function(){
- const errors=[];window.addEventListener('error',e=>errors.push(e.message));
+ const errors=[];window.addEventListener('error',e=>errors.push(e.message||'resource error'));document.addEventListener('securitypolicyviolation',e=>errors.push('CSP: '+e.violatedDirective));
  const byId=id=>document.getElementById(id);
  const check=(ok,message)=>{if(!ok)throw Error(message);};
  const cards=()=>[...document.querySelectorAll('#cards article')];
@@ -11,6 +11,7 @@
  async function until(predicate){for(let i=0;i<50;i++){if(predicate())return;await new Promise(r=>setTimeout(r,20));}throw Error('Timed out waiting for import');}
  window.addEventListener('DOMContentLoaded',async()=>{
   try{
+   check(getComputedStyle(document.querySelector('main')).maxWidth==='1000px','external review stylesheet loaded');
    if(location.search==='?restore'){
     check(cards().length===2,'restored candidates');
     check(cards()[0].querySelector('select').value==='investigate','restored decision');
