@@ -266,6 +266,8 @@ El desplegable junto a los filtros busca en todas las ediciones publicadas, no s
 
 Cada ficha puede descargarse como TXT autocontenido, con clasificación, fechas, impacto, vector, lección, etiquetas y URLs de evidencia. Las fichas del archivo incluyen su referencia relativa; las importadas localmente se distinguen explícitamente y no reciben referencia publicada. No hay llamadas a servidores ni cambios del histórico. El formato de texto plano facilita compartir sin depender de un renderizador Markdown.
 
+Las propuestas de IA no pueden cambiar entre explotación activa y brecha confirmada ni convertir un aviso en incidente confirmado. Solo pueden mantener la categoría de origen o adoptar seguimiento como clasificación conservadora. Cualquier reclasificación adicional requiere revisión humana de las evidencias. No es una escala de severidad ni una verificación de hechos.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.
