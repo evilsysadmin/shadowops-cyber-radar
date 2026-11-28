@@ -25,4 +25,4 @@ if(require.main===module){
    console.log('Static radar built: '+build(dest));
  }catch(error){console.error(error.message);process.exitCode=1;}
 }
-module.exports={build};
+module.exports={build,staticFiles:Object.freeze([...files,'.nojekyll'])};
