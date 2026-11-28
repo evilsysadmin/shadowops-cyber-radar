@@ -262,6 +262,10 @@ Cada ficha del archivo tiene un enlace directo con fragmento de URL que seleccio
 
 El desplegable junto a los filtros busca en todas las ediciones publicadas, no solo las ocho del gráfico. Muestra hasta 50 fichas de las más recientes y el total de coincidencias, con enlaces directos a cada ficha. No modifica los filtros de la edición abierta ni incluye importaciones privadas. Las fichas repetidas se conservan como referencias editoriales, no como ataques únicos.
 
+## Exportación individual de fichas
+
+Cada ficha puede descargarse como TXT autocontenido, con clasificación, fechas, impacto, vector, lección, etiquetas y URLs de evidencia. Las fichas del archivo incluyen su referencia relativa; las importadas localmente se distinguen explícitamente y no reciben referencia publicada. No hay llamadas a servidores ni cambios del histórico. El formato de texto plano facilita compartir sin depender de un renderizador Markdown.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.

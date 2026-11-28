@@ -6,7 +6,7 @@
  const check=(condition,message)=>{if(!condition)throw Error(message);};
  const byId=id=>document.getElementById(id);
  const cards=()=>[...document.querySelectorAll('#grid article')];
- window.addEventListener('DOMContentLoaded',()=>{
+ window.addEventListener('DOMContentLoaded',async()=>{
    try{
      const latest=RADAR_EDITIONS.slice().sort((a,b)=>b.id.localeCompare(a.id))[0];
      check(cards().length===latest.items.length,'initial cards');
@@ -14,6 +14,14 @@
      check(direct&&direct.edition.id===latest.id,'initial direct link');
      check(document.activeElement===cards()[direct.index]&&cards()[direct.index].querySelector('details').open,'direct link focuses and opens case');
      check(cards()[direct.index].querySelector('.case-link').hash===location.hash,'shareable case anchor');
+     let noteBlob=null,noteName='';
+     const create=URL.createObjectURL.bind(URL),click=HTMLAnchorElement.prototype.click;
+     URL.createObjectURL=blob=>{noteBlob=blob;return create(blob);};
+     HTMLAnchorElement.prototype.click=function(){if(this.download){noteName=this.download;return;}return click.call(this);};
+     try{cards()[direct.index].querySelector('.case-export').click();
+       check(noteBlob instanceof Blob&&noteName.endsWith('.txt'),'case text export');
+       check(await noteBlob.text()===RadarTrends.caseNote(latest,direct.index,true),'case export exact content');
+     }finally{URL.createObjectURL=create;HTMLAnchorElement.prototype.click=click;}
      check(byId('period').textContent===latest.period,'period');
      check(getComputedStyle(document.querySelector('main')).maxWidth==='1120px','stylesheet loaded');
      document.querySelector('[data-filter="breach"]').click();
