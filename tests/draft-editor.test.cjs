@@ -31,3 +31,10 @@ test('verification uses compiler source deduplication and does not require other
  d.editorial={pattern:'Pattern',action:'Action'};
  assert.equal(compileDraft(d).items[0].sources.length,1);
 });
+
+test('draft export is reimportable and preserves evidence, with UTF-8 byte bound',()=>{
+ const {exportDraft,MAX_FILE_BYTES}=require('../lib/draft-editor.js');const d=fixture();
+ assert.deepEqual(JSON.parse(exportDraft(d)),d);
+ d.editorial.pattern='é'.repeat(MAX_FILE_BYTES/2);assert.throws(()=>exportDraft(d),/8 MiB/);
+ d.editorial.pattern='Pattern';assert.deepEqual(loadDraft(JSON.parse(exportDraft(d))),d);
+});

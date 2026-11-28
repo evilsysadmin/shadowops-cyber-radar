@@ -286,6 +286,8 @@ La mesa editorial rechaza exportaciones de borradores con más de 500 fichas, et
 
 La mesa de revisión conserva la última sesión válida si falla el autoguardado por cuota o por datos inválidos. Advierte de cambios no guardados antes de salir o reemplazar una cola. Al recuperar se identifica como última copia guardada, no como garantía de haber recuperado los últimos cambios.
 
+La exportación desde el editor aplica el mismo límite de 8 MiB en bytes UTF-8 que su importación. Si un borrador crece demasiado, no se descarga un fichero que el propio editor rechazaría; se conserva el estado actual y se muestra un aviso.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.
