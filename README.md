@@ -268,6 +268,10 @@ Cada ficha puede descargarse como TXT autocontenido, con clasificación, fechas,
 
 Las propuestas de IA no pueden cambiar entre explotación activa y brecha confirmada ni convertir un aviso en incidente confirmado. Solo pueden mantener la categoría de origen o adoptar seguimiento como clasificación conservadora. Cualquier reclasificación adicional requiere revisión humana de las evidencias. No es una escala de severidad ni una verificación de hechos.
 
+## Controles preventivos
+
+La edición abierta incluye una matriz plegable de comprobaciones preventivas sugeridas por área técnica. Solo las etiquetas editoriales explícitas determinan la agrupación; las lecciones originales permanecen visibles y enlazadas a las fichas publicadas. Las sugerencias genéricas no son hallazgos de auditoría, causas raíz ni afirmaciones de que un control habría evitado el incidente. Los casos sin área se muestran aparte y las importaciones locales no reciben enlaces publicados.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.

@@ -36,7 +36,13 @@
      byId('domain').value='delivery';byId('domain').dispatchEvent(new Event('change'));
      check(cards().length===latest.items.filter(i=>RadarDomains.matchesDomain(i,'delivery')).length,'domain filter');
      byId('domain').value='all';byId('domain').dispatchEvent(new Event('change'));
-     document.querySelector('.history').open=true;
+     const controlMatrix=byId('control-matrix');controlMatrix.closest('details').open=true;
+     const controls=RadarTrends.preventiveControls(latest);
+     check(controlMatrix.querySelectorAll('.control-group').length===controls.rows.length+(controls.unclassified.length?1:0),'control groups');
+     for(const group of controlMatrix.querySelectorAll('.control-group'))group.open=true;
+     check(controlMatrix.querySelectorAll('.control-reference').length===controls.rows.reduce((n,r)=>n+r.refs.length,controls.unclassified.length),'control evidence references');
+     byId('control-matrix').closest('details').open=false;
+     byId('history-series').closest('details').open=true;
      check(document.querySelectorAll('#history-series .history-row').length===Math.min(8,RADAR_EDITIONS.length),'history rows');
      check(document.querySelector('#history-series .history-segment').style.width!=='','dynamic chart width');
      check(byId('evidence-matches').textContent.trim().length>0,'historical evidence state');
