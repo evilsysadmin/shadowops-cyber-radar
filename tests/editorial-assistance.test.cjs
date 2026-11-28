@@ -31,3 +31,11 @@ test('rejects escalation, unknown identity, dates, unsafe extra fields and dupli
  const {d,s,response}=input();response.suggestions.push(s);assert.throws(()=>applySuggestions(d,response));
  d.candidates[0].review.verified=true;response.suggestions=[s];assert.throws(()=>applySuggestions(d,response));
 });
+
+test('AI cannot interchange exploitation and breach or upgrade unknown classifications',()=>{
+ for(const [original,suggested,allowed] of [['exploit','breach',false],['breach','exploit',false],['exploit','watch',true],['exploit','exploit',true],['breach','breach',true],['breach','watch',true],['watch','exploit',false],['unknown','watch',false],['__proto__','watch',false]]){
+  const {d,s,response}=input();d.candidates[0].evidence.proposedType=original;s.type=suggested;
+  if(allowed){const r=applySuggestions(d,response);assert.equal(r.candidates[0].review.type,suggested);assert.equal(r.candidates[0].review.verified,false);}
+  else assert.throws(()=>applySuggestions(d,response),/Clasificación no respaldada/);
+ }
+});
