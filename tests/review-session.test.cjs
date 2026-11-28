@@ -18,9 +18,19 @@ test('corrupt or tampered snapshots fail closed',()=>{
    s.map.set(key,bad);assert.equal(restore(s).status,'unavailable');
  }
 });
-test('failed write invalidates stale snapshot if storage allows deletion',()=>{
- const s=storage();save(s,queue,new Map());s.setItem=()=>{throw Error('quota')};
- assert.equal(save(s,queue,new Map([[id,'covered']])),false);assert.equal(restore(s).status,'empty');
+test('failed write retains last valid snapshot, later successful write replaces it',()=>{
+ const s=storage();save(s,queue,new Map([[id,'investigate']]));const write=s.setItem;s.setItem=()=>{throw Error('quota')};
+ assert.equal(save(s,queue,new Map([[id,'covered']])),false);
+ assert.equal(restore(s).decisions.get(id),'investigate');
+ s.setItem=write;assert.equal(save(s,queue,new Map([[id,'covered']])),true);
+ assert.equal(restore(s).decisions.get(id),'covered');
+});
+test('invalid replacement cannot delete saved review decisions',()=>{
+ const s=storage();save(s,queue,new Map([[id,'investigate']]));
+ assert.equal(save(s,{invalid:true},new Map()),false);
+ assert.equal(restore(s).decisions.get(id),'investigate');
+ assert.equal(save(s,queue,new Map([[id,'published']])),false);
+ assert.equal(restore(s).decisions.get(id),'investigate');
 });
 test('blocked storage degrades without throwing',()=>{
  const fail=()=>{throw Error('blocked')};const s={getItem:fail,setItem:fail,removeItem:fail};
