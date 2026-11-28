@@ -276,6 +276,8 @@ La mesa editorial utiliza ahora CSS externo y la misma CSP restrictiva del radar
 
 La matriz preventiva puede exportarse a TXT: cada control sugerido empieza pendiente, con campos para responsable y evidencia de comprobación. Conserva lecciones, fuentes y referencias a fichas publicadas; las importaciones se identifican como locales. No registra auditorías ejecutadas ni genera tickets automáticamente.
 
+La verificación local del candidato exige también la lista exacta de archivos del build, `.nojekyll` vacío y directorios reales permitidos. Un manifiesto reescrito para encajar con archivos añadidos o eliminados no autoriza un paquete distinto. Sigue siendo imprescindible comprobar la procedencia y el digest del artefacto mediante Infra: el manifiesto local no es una firma.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.
