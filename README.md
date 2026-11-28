@@ -274,6 +274,8 @@ La edición abierta incluye una matriz plegable de comprobaciones preventivas su
 
 La mesa editorial utiliza ahora CSS externo y la misma CSP restrictiva del radar y el editor de borradores, sin `unsafe-inline` ni `unsafe-eval`. El smoke editorial se ejecuta bajo esa política y comprueba la carga del CSS y posibles violaciones. La hoja editorial no forma parte del paquete público.
 
+La matriz preventiva puede exportarse a TXT: cada control sugerido empieza pendiente, con campos para responsable y evidencia de comprobación. Conserva lecciones, fuentes y referencias a fichas publicadas; las importaciones se identifican como locales. No registra auditorías ejecutadas ni genera tickets automáticamente.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.
