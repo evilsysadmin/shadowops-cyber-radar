@@ -272,6 +272,8 @@ Las propuestas de IA no pueden cambiar entre explotación activa y brecha confir
 
 La edición abierta incluye una matriz plegable de comprobaciones preventivas sugeridas por área técnica. Solo las etiquetas editoriales explícitas determinan la agrupación; las lecciones originales permanecen visibles y enlazadas a las fichas publicadas. Las sugerencias genéricas no son hallazgos de auditoría, causas raíz ni afirmaciones de que un control habría evitado el incidente. Los casos sin área se muestran aparte y las importaciones locales no reciben enlaces publicados.
 
+La mesa editorial utiliza ahora CSS externo y la misma CSP restrictiva del radar y el editor de borradores, sin `unsafe-inline` ni `unsafe-eval`. El smoke editorial se ejecuta bajo esa política y comprueba la carga del CSS y posibles violaciones. La hoja editorial no forma parte del paquete público.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.

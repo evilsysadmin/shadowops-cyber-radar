@@ -8,6 +8,7 @@ on:
       - 'radar.css'
       - '_headers'
       - 'review.html'
+      - 'review.css'
       - 'draft.html'
       - 'editor.css'
       - 'data/**'
