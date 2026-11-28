@@ -16,7 +16,10 @@
     check(cards().length===2,'restored candidates');
     check(cards()[0].querySelector('select').value==='investigate','restored decision');
     check(byId('persistence').textContent.includes('recuperada'),'restore notice');
-    window.confirm=()=>true;byId('clear').click();
+    window.confirm=()=>true;
+    const clear=RadarSession.clear;RadarSession.clear=()=>false;
+    try{byId('clear').click();check(cards().length===2&&!byId('export').disabled,'failed clear preserves session');check(cards()[0].querySelector('select').value==='investigate','failed clear preserves decisions');check(byId('persistence').textContent.includes('No se pudo borrar'),'failed clear warning');}finally{RadarSession.clear=clear;}
+    byId('clear').click();
     check(cards().length===0&&byId('export').disabled,'clear session');
     check(RadarSession.restore(localStorage).status==='empty','clear storage');
     finish();return;
