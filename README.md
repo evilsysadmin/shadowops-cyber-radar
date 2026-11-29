@@ -294,6 +294,8 @@ La asistencia local de Ollama aplica un presupuesto total de cinco minutos, adem
 
 El compilador aplica los mismos límites de entrada que el editor: hasta 20 fuentes originales y 20 adicionales por ficha, antes de deduplicar. La ficha publicada sigue admitiendo como máximo 20 fuentes únicas.
 
+El verificador local de releases limita la lectura del paquete a 16 MiB totales y el manifiesto a 64 KiB, rechaza archivos ajenos antes de leerlos y exige los campos exactos del manifiesto. No sustituye la admisión independiente del digest de GitHub en Infra.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.

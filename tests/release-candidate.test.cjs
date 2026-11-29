@@ -45,3 +45,17 @@ test('verification refuses empty extra directories and symlinked release roots',
  assert.throws(()=>verify(alias,sha),/real directory/);
  fs.mkdirSync(path.join(dir,'extra'));assert.throws(()=>verify(dir,sha),/Unexpected release directory/);
 });
+
+test('release verification refuses oversized files and manifests before loading contents',t=>{
+ const root=temp(t);
+ for(const [i,file,size] of [[0,'radar.css',16*1024*1024+1],[1,'release.json',64*1024+1],[2,'extra',64*1024*1024]]){
+  const dir=path.join(root,String(i));candidate(dir,sha);const target=path.join(dir,file);
+  if(!fs.existsSync(target))fs.writeFileSync(target,'');fs.truncateSync(target,size);
+  assert.throws(()=>verify(dir,sha),/size limit|Unexpected static release inventory/);
+ }
+});
+test('release verifier rejects unrecognized manifest fields',t=>{
+ const dir=path.join(temp(t),'dist'),m=candidate(dir,sha);m.extra='not part of contract';
+ fs.writeFileSync(path.join(dir,'release.json'),JSON.stringify(m));
+ assert.throws(()=>verify(dir,sha),/Release integrity/);
+});
