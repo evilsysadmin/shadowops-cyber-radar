@@ -34,3 +34,23 @@ test('verified candidates never go to model; invalid model fails before network'
  const r=await assistLocal(d,'local-model',{fetcher});assert.equal(r.requests,0);
  await assert.rejects(assistLocal(d,'../model',{fetcher}),/Modelo/);
 });
+
+test('total budget stops additional requests and never returns partial edits',async()=>{
+ const draft=fixture(),original=JSON.stringify(draft);let elapsed=0,calls=0;
+ await assert.rejects(assistLocal(draft,'local-model',{totalTimeout:100,clock:()=>elapsed,fetcher:async(url,options)=>{
+  calls++;elapsed=101;
+  return reply(JSON.parse(JSON.parse(options.body).messages[1].content).candidates[0].id);
+ }}),/Presupuesto total agotado/);
+ assert.equal(calls,1);assert.equal(JSON.stringify(draft),original);
+ await assert.rejects(assistLocal(draft,'local-model',{totalTimeout:300001,fetcher:async()=>{throw Error('unexpected request');}}),/Presupuesto total inválido/);
+});
+test('total budget also limits a stalled response body',async()=>{
+ const draft=fixture();let calls=0;
+ const keepAlive=setTimeout(()=>{},1000);
+ try{await assert.rejects(assistLocal(draft,'local-model',{timeout:1000,totalTimeout:30,fetcher:async(url,{signal})=>{
+  calls++;return new Response(new ReadableStream({start(controller){
+   signal.addEventListener('abort',()=>controller.error(signal.reason),{once:true});
+  }}));
+ }}),{name:'TimeoutError'});}finally{clearTimeout(keepAlive);}
+ assert.equal(calls,1);
+});
