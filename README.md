@@ -290,6 +290,8 @@ La exportación desde el editor aplica el mismo límite de 8 MiB en bytes UTF-8 
 
 El borrado explícito de la mesa de revisión solo elimina la cola visible después de que el almacenamiento confirme el borrado. Si el navegador bloquea la operación, las decisiones y la exportación permanecen disponibles; se puede volver a intentar el borrado.
 
+La asistencia local de Ollama aplica un presupuesto total de cinco minutos, además del límite por petición. Cada petición recibe como máximo el tiempo restante; si el presupuesto se agota se rechaza la ejecución completa, sin devolver un borrador parcialmente asistido. No cambia el requisito de revisión humana.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.
