@@ -292,6 +292,8 @@ El borrado explícito de la mesa de revisión solo elimina la cola visible despu
 
 La asistencia local de Ollama aplica un presupuesto total de cinco minutos, además del límite por petición. Cada petición recibe como máximo el tiempo restante; si el presupuesto se agota se rechaza la ejecución completa, sin devolver un borrador parcialmente asistido. No cambia el requisito de revisión humana.
 
+El compilador aplica los mismos límites de entrada que el editor: hasta 20 fuentes originales y 20 adicionales por ficha, antes de deduplicar. La ficha publicada sigue admitiendo como máximo 20 fuentes únicas.
+
 ## Roadmap
 
 1. Ediciones versionadas y selector de semanas (implementado); ampliar validación compartida.
