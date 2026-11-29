@@ -38,3 +38,13 @@ test('additional evidence is canonicalized without replacing original provenance
  const d=filled();d.candidates[0].review.additionalSources=[['Duplicate','https://example.org/report?utm_source=x'],['Second','https://example.org/second']];
  assert.deepEqual(compileDraft(d).items[0].sources,[['Example','https://example.org/report'],['Second','https://example.org/second']]);
 });
+
+test('compiler bounds both source lists before deduplication, like the editor',()=>{
+ for(const field of ['evidence','review']){
+  const d=filled(),c=d.candidates[0],key=field==='evidence'?'sources':'additionalSources';
+  c[field][key]=Array.from({length:20},()=>['Example','https://example.org/report']);
+  assert.equal(compileDraft(d).items[0].sources.length,1);
+  c[field][key].push(['Duplicate','https://example.org/report']);
+  assert.throws(()=>compileDraft(d),/Máximo 20 fuentes/);
+ }
+});
